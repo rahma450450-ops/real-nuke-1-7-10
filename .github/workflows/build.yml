@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m pip install pillow numpy
       - run: |
-          curl -fSL "https://drive.google.com/uc?export=download&id=1ZaLtflzWhMbhyYoWusjU8zDk2TDraLHJ" -o builder.zip
+          curl -fSL "https://drive.google.com/uc?export=download&id=18oCZ6dZVbG1wTpDzagUPdXL-JwtK9x6A" -o builder.zip
           unzip -o builder.zip
           python3 build_all.py
       - uses: actions/setup-java@v4
