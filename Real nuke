@@ -1,0 +1,37 @@
+name: Build Real Nuke 1.7.10
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install pillow numpy
+      - run: |
+          curl -fSL "https://drive.google.com/uc?export=download&id=1ZaLtflzWhMbhyYoWusjU8zDk2TDraLHJ" -o builder.zip
+          unzip -o builder.zip
+          python3 build_all.py
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '5.6.4'
+      - run: gradle build --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RealNukeMod-1.7.10-JAR
+          path: build/libs/*.jar
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v1.0.0 -y || true
+          gh release create v1.0.0 build/libs/*.jar --title "Real Nuke 1.7.10 v1.0.0" --notes "Mod Real Nuke 1.7.10 siap pakai"
