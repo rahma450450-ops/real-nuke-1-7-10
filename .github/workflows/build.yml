@@ -15,9 +15,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m pip install pillow numpy
       - run: |
-          curl -fSL "https://drive.google.com/uc?export=download&id=1b5jMZC_FQ7nbdEyhSOlOIZ1GXxpDzPd9" -o builder.zip
+          curl -fSL "https://drive.google.com/uc?export=download&id=1PFF4MxDk4pBDKe8FGK_oGg2DKpcKWJX5" -o builder.zip
           unzip -o builder.zip
           python3 build_all.py
+          sed -i '/asm-debug-all/d' build.gradle
+
       - uses: actions/setup-java@v4
         with:
           java-version: '8'
